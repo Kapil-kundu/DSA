@@ -1,3 +1,61 @@
+
+/* 
+======================== Number of Islands – Approach (DFS / BFS)===============================
+
+            We can solve this problem using DFS (Depth-First Search). We can also solve it using BFS (Breadth-First Search).
+            
+            First, let's understand the problem.
+            
+            We are given a 2D grid containing 1s and 0s, where:
+            
+            1 represents land.
+            
+            0 represents water.
+            
+            Our task is to find the total number of islands in the given grid.
+            
+            An island is formed by connecting adjacent land cells. In this problem, we consider all 8 directions, including diagonals.
+            
+            Now, let's understand this with an example:
+            
+            1  1  1  0  1  0
+            0  1  0  0  0  1
+            1  1  0  0  1  0
+            1  0  1  0  0  0
+            0  0  0  0  1  0
+            1  0  0  0  0  1
+            
+            If we consider all 8 directions, we have a total of 4 islands in this grid.
+            
+=========================     Approach   ===================================
+            
+            Now, let's understand how we are going to solve this problem.
+            
+            We will traverse the entire grid using two nested loops.
+            
+            At every iteration, we will check whether the current cell contains 1 or 0.
+            
+            If we find 0, it means the current cell is water, so we simply move to the next cell.
+            
+            If we find 1, it means we have discovered a new island. So, we increment our island count by one.
+            
+            Now, we start the DFS traversal from that cell and explore all 8 directions to find the connected land cells.
+            
+            Whenever we visit a land cell, we convert its value from 1 to 0. This ensures that we don't visit the same cell again.
+            
+            We continue this DFS traversal until we have visited all the connected land cells belonging to that island.
+            
+            Once the DFS is completed, we continue traversing the grid to find another unvisited land cell.
+            
+            We repeat this process until the entire grid has been traversed.
+            
+            Finally, we return the total number of islands.
+    
+*/
+
+
+
+
 class Solution {
 
     public void dfs(char[][] grid, int i, int j) {
